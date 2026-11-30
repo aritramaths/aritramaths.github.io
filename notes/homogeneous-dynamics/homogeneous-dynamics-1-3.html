@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="An introduction to rational approximation and the dynamical and geometric ideas that lead to homogeneous dynamics." name="description"/>
+<title>1.3. The space of unimodular lattices | Homogeneous Dynamics</title>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none'},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},chtml:{displayAlign:'center'}};</script>
+<script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root{color-scheme:light;--bg:#faf9f6;--paper:#fffefa;--ink:#252a31;--muted:#626b75;--line:#dedfdc;--accent:#214d57;--accent2:#63538c;--soft:#eef5f3;--proof:#f5f2fa;--nav:255px;--shadow:0 10px 36px #172d3910;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.8}a{color:var(--accent);text-underline-offset:.2em}a:hover{color:var(--accent2)}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #b38b47;outline-offset:4px}.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:12px 30px;background:var(--paper);border-bottom:1px solid var(--line);font:13px var(--sans);min-height:60px}.brand{font-weight:700;letter-spacing:.02em}.top a{text-decoration:none}.top-right{display:flex;align-items:center;gap:14px}.iconbtn,.preset{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:6px;padding:6px 11px;font:12px var(--sans)}.iconbtn:hover,.preset:hover{border-color:var(--accent);color:var(--accent)}.layout{display:grid;grid-template-columns:var(--nav) minmax(0,1fr);max-width:1410px;margin:auto}.sidebar{position:sticky;top:60px;height:calc(100vh - 60px);overflow:auto;padding:32px 22px;border-right:1px solid var(--line);font:13px/1.6 var(--sans)}.side-kicker,.kicker{font:700 11px/1.5 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}.side-title{font:700 19px/1.4 var(--serif);margin:10px 0 22px}.sidebar a{display:block;text-decoration:none;color:var(--muted);padding:7px 10px;margin:2px 0;border-left:2px solid transparent;border-radius:0 5px 5px 0}.sidebar a:hover,.sidebar a.active{color:var(--accent);background:var(--soft);border-left-color:var(--accent)}.sidebar .current{font-weight:700;color:var(--ink)}.side-foot{margin-top:26px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}.main{min-width:0;padding:58px 55px 65px}.article{max-width:820px;margin:0 auto}.hero{padding:0 0 30px;border-bottom:1px solid var(--line);margin-bottom:36px}.hero h1{font-size:clamp(33px,5vw,53px);line-height:1.14;letter-spacing:-.035em;font-weight:500;margin:14px 0}.hero h2{font-size:clamp(23px,3vw,32px);line-height:1.3;font-weight:400;margin:18px 0 8px;color:var(--accent)}.meta{font:12px/1.7 var(--sans);color:var(--muted);margin-top:20px}.lead{font-size:1.09em}h3{font-size:26px;line-height:1.35;letter-spacing:-.02em;margin:54px 0 15px;font-weight:600}h3 .num{color:var(--accent);font:600 14px var(--sans);margin-right:10px}p{margin:0 0 1.05em}strong{font-weight:700}figure{margin:27px 0;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:20px;box-shadow:var(--shadow)}figcaption{font:13px/1.65 var(--sans);color:var(--muted);margin-top:12px}.fig-title{font:650 15px/1.5 var(--sans);margin-bottom:10px;color:var(--ink)}svg{width:100%;height:auto;display:block;max-height:440px}svg text{font-family:var(--sans);fill:var(--ink)}.axis{stroke:var(--muted);stroke-width:1.2}.gridline{stroke:var(--line);stroke-width:1}.dot{fill:var(--accent2)}.hit{fill:#168578}.guide{stroke:#168578;fill:none;stroke-width:1.7;stroke-dasharray:5 4}.table-wrap{overflow:auto;margin:24px 0}table{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}th,td{padding:10px 14px;text-align:right;border-bottom:1px solid var(--line)}th{font:600 12px/1.5 var(--sans);color:var(--muted);background:var(--soft)}th:first-child,td:first-child{text-align:left}.statement{padding:20px 25px;background:var(--soft);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;margin:26px 0}.statement p:last-child{margin-bottom:0}.statement .label{font-weight:700;color:var(--accent)}.proof{margin:22px 0}.qed{text-align:right;font-size:22px;line-height:1}.key{padding:16px 20px;margin:25px 0;background:var(--proof);border:1px solid var(--line);border-radius:8px;text-align:center}.question{font-size:1.1em;border-left:2px solid var(--accent2);padding:5px 0 5px 20px;margin:25px 0;color:var(--accent2)}.controls{margin:12px 0 0;border-top:1px solid var(--line);padding-top:12px;font:13px/1.6 var(--sans)}.control{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:12px 0}.control output{font-weight:650;font-variant-numeric:tabular-nums}.control input{grid-column:1/-1;width:100%;accent-color:var(--accent)}.presets{display:flex;flex-wrap:wrap;gap:7px}.readout{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}.readout div{min-width:0}.readout small{display:block;color:var(--muted);font-size:11px}.readout strong{display:block;font-size:19px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.exercises{counter-reset:ex;margin:20px 0;padding:0;list-style:none}.exercises>li{counter-increment:ex;margin:0 0 20px;padding:0 0 20px;border-bottom:1px solid var(--line)}.exercises>li:before{content:'Exercise 1.' counter(ex) '. ';font-weight:700;color:var(--accent)}.exercises ol{margin:6px 0 0 20px}.endnote{background:var(--soft);padding:22px 25px;border-radius:8px;margin-top:35px}.endnote p:last-child{margin:0}.footer{margin-top:50px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font:12px/1.6 var(--sans);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.progress{position:fixed;top:59px;left:0;height:2px;background:var(--accent);width:0;z-index:6}.mobile-toggle{display:none}mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:5px 0;max-width:100%} .legend{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;font:12px var(--sans);color:var(--muted)}.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.flow{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center;font:14px/1.5 var(--sans)}.flow div{border:1px solid var(--line);border-radius:8px;padding:14px;background:var(--soft)}.flow .wide{grid-column:1/-1}.flow .arrow{background:none;border:none;padding:0;color:var(--muted)}
+html[data-theme=dark]{color-scheme:dark;--bg:#15191c;--paper:#1d2327;--ink:#e9e7df;--muted:#aeb9bf;--line:#37434a;--accent:#85c9c2;--accent2:#c4b2e9;--soft:#253537;--proof:#30293b;--shadow:none}
+@media(max-width:900px){:root{--nav:215px}.main{padding:40px 30px}.sidebar{padding:25px 14px}}@media(max-width:680px){.top{padding:10px 14px}.top-right{gap:6px}.mobile-toggle{display:inline-block}.layout{display:block}.sidebar{display:none;position:fixed;top:60px;left:0;width:min(300px,90vw);height:calc(100dvh - 60px);background:var(--paper);z-index:4;box-shadow:var(--shadow);padding:24px}.sidebar.open{display:block}.main{padding:32px 18px 40px}body{font-size:17px}figure{padding:12px}h3{font-size:23px;margin-top:42px}.statement{padding:15px 16px}.top .brand{font-size:12px}.readout strong{font-size:16px}}@media print{.top,.sidebar,.controls,.progress{display:none!important}.layout{display:block}.main{padding:0}.article{max-width:none}body{background:white;color:black;font-size:12pt}figure,.statement{break-inside:avoid;box-shadow:none}h3{break-after:avoid}a{color:inherit}}
+
+.article>section{margin-top:4rem;padding-top:1rem;border-top:2px solid var(--line)} .article>section>h2{font-size:2rem} .sidebar .subnav{font-size:.78rem;padding-left:1.25rem;line-height:1.35}.solution{margin:1rem 0 1.5rem;border:1px solid var(--line);border-radius:7px;padding:.65rem 1rem;background:var(--proof);color:var(--accent2)}.solution summary{cursor:pointer;font:600 .9rem var(--sans);color:var(--ink)}.solution p{margin:.7rem 0}.demo{border:1px solid var(--line);padding:1rem;border-radius:8px;margin:1.5rem 0}.demo svg{display:block;width:100%;height:auto;background:var(--paper)}.demo label{display:block;font:14px var(--sans)}.demo input{width:100%} .demo .point{fill:var(--accent)} [id]{scroll-margin-top:90px} .sidebar{overflow-y:auto}</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="#top">Homogeneous Dynamics <span style="color:var(--muted);font-weight:400">/ Notes</span></a><div class="top-right"><button aria-controls="sidebar" aria-expanded="false" class="iconbtn mobile-toggle" id="menu" type="button">Contents</button><button aria-label="Toggle colour theme" class="iconbtn" id="theme" type="button">Dark mode</button></div></header>
+<div aria-hidden="true" class="progress" id="progress"></div>
+<div class="layout">
+<nav aria-label="Chapter contents" class="sidebar" id="sidebar"><a href="homogeneous-dynamics.html">← Monograph contents</a><div class="side-kicker">Chapter 1</div><div class="side-title">Why Homogeneous Dynamics?</div><a href="homogeneous-dynamics-1-1.html#top">1.1. The problem of rational approximation</a><a href="homogeneous-dynamics-1-2.html#top">1.2. From rational approximation to lattices</a><a href="#sec-1-3">1.3. The space of unimodular lattices</a><a class="subnav" href="#sec-1-3-1">1.3.1 A lattice as a point
+of an abstract space</a><a class="subnav" href="#sec-1-3-2">1.3.2 Representing lattices by
+matrices</a><a class="subnav" href="#sec-1-3-3">1.3.3 Different bases of the same
+lattice</a><a class="subnav" href="#sec-1-3-4">1.3.4 The emergence of a quotient
+space</a><a class="subnav" href="#sec-1-3-5">1.3.5 Introducing a
+topology on the space of lattices</a><a class="subnav" href="#sec-1-3-6">1.3.6 Local structure and
+discreteness</a><a class="subnav" href="#sec-1-3-7">1.3.7 Why is it called a
+homogeneous space?</a><a class="subnav" href="#sec-1-3-8">1.3.8 Stabiliser
+subgroups and the general construction</a><a class="subnav" href="#sec-1-3-9">1.3.9 What does the space
+of lattices look like?</a><a class="subnav" href="#sec-1-3-10">1.3.10 Our first genuine dynamical
+system</a><a class="subnav" href="#exercises-1-3">Exercises</a><a href="homogeneous-dynamics-1-4.html#sec-1-4">1.4. Moving a lattice</a><a href="homogeneous-dynamics-1-5.html#sec-1-5">1.5. When does a lattice escape to infinity?</a><a href="homogeneous-dynamics-1-6.html#sec-1-6">1.6. From arithmetic problems to dynamical problems</a><a href="homogeneous-dynamics-1-7.html#sec-1-7">1.7. The emergence of rigidity</a></nav>
+<main class="main"><article class="article" id="top"><div class="hero"><div class="kicker">Homogeneous Dynamics · Chapter 1</div><h1>1.3. The space of unimodular lattices</h1><div class="meta">Aritra Dey · Working manuscript · Graduate mathematics</div><p>Standalone section · 8 exercises with solutions</p></div><section id="sec-1-3"><p>In the preceding section we associated to each real number <span class="math inline">\(\alpha\)</span> a unimodular lattice <span class="math inline">\(\Lambda_\alpha=u_\alpha\mathbb Z^2\)</span> and
+studied the family <span class="math inline">\(a_t\Lambda_\alpha\)</span>. We called this family
+a trajectory. But in which space does this trajectory take place? The
+moving object is an entire lattice, not a point of the plane. We shall
+construct a space in which each lattice is a single point.</p>
+<h3 id="sec-1-3-1"><span class="num">1.3.1</span>A lattice as a point
+of an abstract space</h3>
+<p>Let</p>
+<p><span class="math display">\[X_2=\{\Lambda\subseteq\mathbb R^2:
+\Lambda\text{ is a full-rank lattice},\
+\operatorname{covol}(\Lambda)=1\}.\]</span></p>
+<p>For the moment this is merely a set, without topology or measure. An
+infinite collection of points in the plane is now regarded as one point
+of <span class="math inline">\(X_2\)</span>. This is a familiar idea in
+the construction of moduli spaces. Our immediate objective is to
+describe <span class="math inline">\(X_2\)</span> concretely.</p>
+<h3 id="sec-1-3-2"><span class="num">1.3.2</span>Representing lattices by
+matrices</h3>
+<p>Every full-rank lattice has a basis <span class="math inline">\(v_1,v_2\)</span>. Writing <span class="math inline">\(g=(v_1\;v_2)\)</span> gives</p>
+<p><span class="math display">\[g\binom mn=mv_1+nv_2,\qquad
+\Lambda=g\mathbb Z^2.\]</span></p>
+<p>Moreover <span class="math inline">\(\operatorname{covol}(\Lambda)=|\det g|\)</span>.
+If this equals one, exchanging the basis vectors if necessary gives
+<span class="math inline">\(\det g=1\)</span>. Set</p>
+<p><span class="math display">\[G=\mathrm{SL}_2(\mathbb R)=\{g\in
+M_2(\mathbb R):\det g=1\}.\]</span></p>
+<p>The map <span class="math inline">\(g\mapsto g\mathbb Z^2\)</span>
+from <span class="math inline">\(G\)</span> onto <span class="math inline">\(X_2\)</span> is surjective. It is not injective,
+however: different bases may determine the same lattice. Understanding
+this ambiguity is the key to constructing the space.</p>
+<h3 id="sec-1-3-3"><span class="num">1.3.3</span>Different bases of the same
+lattice</h3>
+<p>Consider the standard basis <span class="math inline">\(e_1,e_2\)</span> of <span class="math inline">\(\mathbb Z^2\)</span>. The vectors <span class="math inline">\(w_1=e_1\)</span>, <span class="math inline">\(w_2=e_1+e_2\)</span> also form a basis: every
+integer combination belongs to <span class="math inline">\(\mathbb
+Z^2\)</span>, and conversely <span class="math inline">\(e_1=w_1\)</span>, <span class="math inline">\(e_2=w_2-w_1\)</span>. Hence</p>
+<p><span class="math display">\[I\mathbb
+Z^2=\begin{pmatrix}1&amp;1\\0&amp;1\end{pmatrix}\mathbb
+Z^2.\]</span></p>
+<p>The ambiguity is controlled by the subgroup</p>
+<p><span class="math display">\[\Gamma=\mathrm{SL}_2(\mathbb
+Z)=\left\{\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}:a,b,c,d\in\mathbb
+Z,\ ad-bc=1\right\}.\]</span></p>
+<p class="statement" id="thm-1-8"><strong>Lemma 1.8.</strong> For <span class="math inline">\(g\in
+G\)</span>, one has <span class="math inline">\(g\mathbb Z^2=\mathbb
+Z^2\)</span> if and only if <span class="math inline">\(g\in\Gamma\)</span>.</p>
+<p><strong>Proof.</strong> If <span class="math inline">\(g\mathbb
+Z^2=\mathbb Z^2\)</span>, then <span class="math inline">\(ge_1,ge_2\)</span> belong to <span class="math inline">\(\mathbb Z^2\)</span>. These are the columns of
+<span class="math inline">\(g\)</span>, so <span class="math inline">\(g\)</span> has integer entries. Its determinant is
+one. Conversely, if <span class="math inline">\(g\in\Gamma\)</span>,
+then <span class="math inline">\(g\mathbb Z^2\subseteq\mathbb
+Z^2\)</span>. For <span class="math inline">\(g=\left(\begin{smallmatrix}a&amp;b\\c&amp;d\end{smallmatrix}\right)\)</span>,
+its inverse is <span class="math inline">\(\left(\begin{smallmatrix}d&amp;-b\\-c&amp;a\end{smallmatrix}\right)\)</span>,
+also an integer matrix. Thus <span class="math inline">\(g^{-1}\mathbb
+Z^2\subseteq\mathbb Z^2\)</span>, and multiplying by <span class="math inline">\(g\)</span> gives the reverse inclusion. <span class="math inline">\(\square\)</span></p>
+<figure><div class="fig-title">Integer shear (basis change)</div><svg aria-label="Integer shear (basis change)" id="basis" role="img" viewbox="0 0 600 340"></svg><div class="controls"><div class="control"><label for="basisin">Integer shear (basis change)</label><output id="basisout">1</output><input id="basisin" max="4" min="-4" step="1" type="range" value="1"/></div></div><figcaption>The lattice points remain fixed while the basis changes.</figcaption></figure><h3 id="sec-1-3-4"><span class="num">1.3.4</span>The emergence of a quotient
+space</h3>
+<p>For <span class="math inline">\(g,h\in G\)</span>, multiplying the
+equality <span class="math inline">\(g\mathbb Z^2=h\mathbb Z^2\)</span>
+by <span class="math inline">\(g^{-1}\)</span> and applying <a href="#thm-1-8">Lemma 1.8</a>
+gives</p>
+<p><span class="math display">\[g\mathbb Z^2=h\mathbb
+Z^2\quad\Longleftrightarrow\quad g^{-1}h\in\Gamma.\]</span></p>
+<p>Conversely, if <span class="math inline">\(h=g\gamma\)</span> for
+<span class="math inline">\(\gamma\in\Gamma\)</span>, then <span class="math inline">\(h\mathbb Z^2=g\gamma\mathbb Z^2=g\mathbb
+Z^2\)</span>. The entire coset <span class="math inline">\(g\Gamma\)</span> is therefore the collection of
+matrices representing one lattice.</p>
+<p class="statement" id="thm-1-9"><strong>Theorem 1.9 (Identification of the space of unimodular
+lattices).</strong> The map</p>
+<p><span class="math display">\[\Phi:G/\Gamma\longrightarrow X_2,\qquad
+g\Gamma\longmapsto g\mathbb Z^2\]</span></p>
+<p>is a natural bijection.</p>
+<p><strong>Proof.</strong> If <span class="math inline">\(g\Gamma=h\Gamma\)</span>, then <span class="math inline">\(h=g\gamma\)</span> and <span class="math inline">\(h\mathbb Z^2=g\mathbb Z^2\)</span>, proving
+well-definedness. If the two images coincide, the equivalence above
+gives <span class="math inline">\(g^{-1}h\in\Gamma\)</span>, proving
+injectivity. Finally, any unimodular lattice admits a positively
+oriented basis with determinant one, whose matrix lies in <span class="math inline">\(G\)</span>, proving surjectivity. <span class="math inline">\(\square\)</span></p>
+<p>From now on we identify <span class="math inline">\(X_2=G/\Gamma\)</span>. This is not a quotient
+group: <span class="math inline">\(\Gamma\)</span> is not normal, since
+<span class="math inline">\(a_tu_1a_{-t}=u_{e^{2t}}\)</span> does not
+belong to <span class="math inline">\(\Gamma\)</span> whenever <span class="math inline">\(e^{2t}\)</span> is not an integer.</p>
+<h3 id="sec-1-3-5"><span class="num">1.3.5</span>Introducing a
+topology on the space of lattices</h3>
+<p>How should we understand nearby lattices and convergent sequences?
+The group <span class="math inline">\(G\)</span> inherits its topology
+from <span class="math inline">\(\mathbb R^4\)</span> via the matrix
+entries. Let <span class="math inline">\(\pi:G\to G/\Gamma\)</span>
+denote the canonical projection.</p>
+<p class="statement" id="thm-1-10"><strong>Definition 1.10 (Quotient topology).</strong> A set <span class="math inline">\(U\subseteq G/\Gamma\)</span> is open if and only
+if <span class="math inline">\(\pi^{-1}(U)\)</span> is open in <span class="math inline">\(G\)</span>.</p>
+<p>By definition <span class="math inline">\(\pi\)</span> is continuous.
+For instance, <span class="math inline">\(u_{1/n}\to I\)</span> implies
+<span class="math inline">\(u_{1/n}\Gamma\to I\Gamma\)</span>.
+Geometrically, small perturbations of a basis give nearby lattices.
+However, <span class="math inline">\(u_n\)</span> does not converge in
+<span class="math inline">\(G\)</span> although <span class="math inline">\(u_n\Gamma=I\Gamma\)</span> for every positive
+integer <span class="math inline">\(n\)</span>. The matrices escape
+every compact set while the corresponding lattice stays fixed.
+Convergence of lattices is not convergence of arbitrarily chosen basis
+matrices.</p>
+<figure><div class="fig-title">Small shear perturbation</div><svg aria-label="Small shear perturbation" id="pert" role="img" viewbox="0 0 600 340"></svg><div class="controls"><div class="control"><label for="pertin">Small shear perturbation</label><output id="pertout">0.18</output><input id="pertin" max="0.5" min="-0.5" step="0.01" type="range" value="0.18"/></div></div><figcaption>Small perturbations of the identity produce nearby lattices.</figcaption></figure><h3 id="sec-1-3-6"><span class="num">1.3.6</span>Local structure and
+discreteness</h3>
+<p class="statement" id="thm-1-11"><strong>Lemma 1.11.</strong> The subgroup <span class="math inline">\(\Gamma\)</span> is closed and discrete in <span class="math inline">\(G\)</span>.</p>
+<p><strong>Proof.</strong> The open neighbourhood <span class="math inline">\(V=\{g\in
+G:\max_{i,j}|g_{ij}-I_{ij}|&lt;1/2\}\)</span> intersects <span class="math inline">\(\Gamma\)</span> only at <span class="math inline">\(I\)</span>, since a nonzero integer has absolute
+value at least one. Translating isolates every element of <span class="math inline">\(\Gamma\)</span>. Closedness follows from <span class="math inline">\(\Gamma=G\cap\mathbb Z^4\)</span>. <span class="math inline">\(\square\)</span></p>
+<p class="statement" id="thm-1-12"><strong>Lemma 1.12.</strong> The projection <span class="math inline">\(\pi:G\to G/\Gamma\)</span> is open.</p>
+<p><strong>Proof.</strong> For an open set <span class="math inline">\(U\subseteq G\)</span>,</p>
+<p><span class="math display">\[\pi^{-1}(\pi(U))=\bigcup_{\gamma\in\Gamma}U\gamma.\]</span></p>
+<p>Right translation is a homeomorphism, so the union is open. The
+quotient topology gives the conclusion. <span class="math inline">\(\square\)</span></p>
+<p class="statement" id="thm-1-13"><strong>Proposition 1.13 (Local homeomorphism).</strong> For every
+<span class="math inline">\(g\in G\)</span> there is an open
+neighbourhood <span class="math inline">\(W\)</span> of <span class="math inline">\(g\)</span> such that <span class="math inline">\(\pi|_W:W\to\pi(W)\)</span> is a homeomorphism.</p>
+<p><strong>Proof.</strong> Choose an identity neighbourhood <span class="math inline">\(V\)</span> with <span class="math inline">\(V\cap\Gamma=\{I\}\)</span>. Continuity of <span class="math inline">\((x,y)\mapsto x^{-1}y\)</span> gives an open
+identity neighbourhood <span class="math inline">\(U\)</span> with <span class="math inline">\(U^{-1}U\subseteq V\)</span>. Take <span class="math inline">\(W=gU\)</span>. If <span class="math inline">\(\pi(gu_1)=\pi(gu_2)\)</span>, then <span class="math inline">\(u_1^{-1}u_2\in U^{-1}U\cap\Gamma=\{I\}\)</span>,
+so <span class="math inline">\(u_1=u_2\)</span>. The restriction is a
+continuous open bijection by <a href="#thm-1-12">Lemma 1.12</a>, hence a homeomorphism. <span class="math inline">\(\square\)</span></p>
+<p class="statement" id="thm-1-14"><strong>Proposition 1.14 (Convergence of lattices).</strong> For
+<span class="math inline">\(g_n,g\in G\)</span>,</p>
+<p><span class="math display">\[g_n\Gamma\to
+g\Gamma\quad\Longleftrightarrow\quad \exists\gamma_n\in\Gamma\text{ with
+}g_n\gamma_n\to g.\]</span></p>
+<p><strong>Proof.</strong> The reverse implication follows by applying
+the continuous map <span class="math inline">\(\pi\)</span>. For the
+forward implication choose <span class="math inline">\(W\)</span> as in
+<a href="#thm-1-13">Proposition 1.13</a>. Eventually <span class="math inline">\(g_n\Gamma\in\pi(W)\)</span>. Then <span class="math inline">\(h_n=(\pi|_W)^{-1}(g_n\Gamma)\)</span> converges to
+<span class="math inline">\(g\)</span> by continuity of the inverse.
+Since <span class="math inline">\(h_n\Gamma=g_n\Gamma\)</span>, write
+<span class="math inline">\(h_n=g_n\gamma_n\)</span> with <span class="math inline">\(\gamma_n\in\Gamma\)</span>. The finitely many
+remaining terms can be chosen arbitrarily. <span class="math inline">\(\square\)</span></p>
+<p>Thus lattices converge precisely when appropriately chosen positively
+oriented bases converge.</p>
+<h3 id="sec-1-3-7"><span class="num">1.3.7</span>Why is it called a
+homogeneous space?</h3>
+<p>On the unit sphere <span class="math inline">\(S^2\)</span>, a
+rotation carries any point to any other point. From the perspective of
+the rotation group, no point is distinguished. This is the notion of
+transitivity.</p>
+<p class="statement" id="thm-1-15"><strong>Definition 1.15 (Group action and homogeneity).</strong> A
+left action of a group <span class="math inline">\(G\)</span> on a
+nonempty set <span class="math inline">\(X\)</span> is a map <span class="math inline">\((g,x)\mapsto g\cdot x\)</span> satisfying <span class="math inline">\(e\cdot x=x\)</span> and <span class="math inline">\(g_1\cdot(g_2\cdot x)=(g_1g_2)\cdot x\)</span>. It
+is transitive if for every <span class="math inline">\(x,y\in X\)</span>
+some <span class="math inline">\(g\)</span> satisfies <span class="math inline">\(g\cdot x=y\)</span>. A space with a transitive
+action is homogeneous; in the topological setting we additionally
+require continuity of the action.</p>
+<p>On <span class="math inline">\(X_2\)</span>, define <span class="math inline">\(h\cdot\Lambda=h\Lambda\)</span>. Covolume is
+preserved because <span class="math inline">\(\det h=1\)</span>. In
+quotient notation this is</p>
+<p><span class="math display">\[h\cdot(g\Gamma)=(hg)\Gamma.\]</span></p>
+<p>If <span class="math inline">\(g'=g\gamma\)</span>, then <span class="math inline">\((hg')\Gamma=(hg)\Gamma\)</span>, establishing
+well-definedness. The identity and composition laws follow from matrix
+multiplication.</p>
+<p class="statement" id="thm-1-16"><strong>Proposition 1.16.</strong> The natural action of <span class="math inline">\(G\)</span> on <span class="math inline">\(X_2\)</span> is continuous and transitive.</p>
+<p><strong>Proof.</strong> For <span class="math inline">\(\Lambda_i=g_i\mathbb Z^2\)</span> choose <span class="math inline">\(h=g_2g_1^{-1}\)</span>. Then <span class="math inline">\(h\Lambda_1=\Lambda_2\)</span>, proving
+transitivity. For continuity, let <span class="math inline">\(m:G\times
+G\to G\)</span> be multiplication and <span class="math inline">\(A:G\times X_2\to X_2\)</span> the action. We have
+<span class="math inline">\(A\circ(\operatorname{id}_G\times\pi)=\pi\circ
+m\)</span>. The right-hand side is continuous. The map <span class="math inline">\(\operatorname{id}_G\times\pi\)</span> is an open
+continuous surjection (check on products of open sets), hence a quotient
+map. Therefore <span class="math inline">\(A\)</span> is continuous.
+<span class="math inline">\(\square\)</span></p>
+<p>Homogeneity does not mean all lattices have the same shape or
+arithmetic properties; it means every lattice can be transformed into
+every other lattice by the ambient group.</p>
+<h3 id="sec-1-3-8"><span class="num">1.3.8</span>Stabiliser
+subgroups and the general construction</h3>
+<p>The stabiliser of the standard lattice is <span class="math inline">\(\operatorname{Stab}_G(\mathbb
+Z^2)=\Gamma\)</span>. More generally, for a transitive action on <span class="math inline">\(X\)</span>, fix <span class="math inline">\(x_0\in
+X\)</span> and define <span class="math inline">\(H=\{g:g\cdot
+x_0=x_0\}\)</span>. This is a subgroup by the action axioms. The orbit
+map <span class="math inline">\(F(g)=g\cdot x_0\)</span> is surjective
+and</p>
+<p><span class="math display">\[F(g_1)=F(g_2)\iff g_2^{-1}g_1\in H\iff
+g_1H=g_2H.\]</span></p>
+<p class="statement" id="thm-1-17"><strong>Theorem 1.17 (Homogeneous-space identification).</strong> For
+a transitive group action with stabiliser <span class="math inline">\(H\)</span> at <span class="math inline">\(x_0\)</span>, the map <span class="math inline">\(G/H\to X\)</span>, <span class="math inline">\(gH\mapsto g\cdot x_0\)</span>, is a well-defined
+bijection.</p>
+<p><strong>Proof.</strong> The equivalence above gives well-definedness
+and injectivity; transitivity gives surjectivity. <span class="math inline">\(\square\)</span></p>
+<p><strong>Remark.</strong> For a continuous action the bijection is
+continuous for the quotient topology, but further hypotheses are needed
+for a homeomorphism; an open orbit map suffices.</p>
+<p>Examples include <span class="math inline">\(\mathbb R/\mathbb
+Z\)</span> (the circle), <span class="math inline">\(\mathbb R^n/\mathbb
+Z^n\)</span> (the torus), <span class="math inline">\(\mathrm{SO}(3)/\mathrm{SO}(2)\)</span> (the
+sphere), and <span class="math inline">\(\mathrm{SL}_2(\mathbb
+R)/\mathrm{SO}(2)\)</span> (the hyperbolic plane).</p>
+<h3 id="sec-1-3-9"><span class="num">1.3.9</span>What does the space
+of lattices look like?</h3>
+<p>The map <span class="math inline">\(F(a,b,c,d)=ad-bc\)</span> has
+gradient <span class="math inline">\((d,-c,-b,a)\)</span>, nonzero at
+every point of <span class="math inline">\(F^{-1}(1)\)</span>. The
+regular level set theorem gives a smooth three-dimensional manifold
+<span class="math inline">\(G\)</span>. The quotient is Hausdorff by
+closedness of <span class="math inline">\(\Gamma\)</span> (<a href="#ex-1-15">Exercise
+1.15</a>), and second countable because images under the open projection of
+a countable basis form a countable basis. The local charts from
+<a href="#thm-1-13">Proposition 1.13</a> have smooth transition maps: near any point of overlap
+they differ by right multiplication by a fixed element of <span class="math inline">\(\Gamma\)</span> (the change-of-representative map
+is continuous and takes values in the discrete subgroup). Thus <span class="math inline">\(X_2\)</span> is a smooth three-dimensional
+manifold.</p>
+<p>There is also a geometric explanation. Write the first vector of a
+positively oriented unimodular basis as <span class="math inline">\(v_1=r e_\theta\)</span>, where <span class="math inline">\(r&gt;0\)</span>, <span class="math inline">\(e_\theta=(\cos\theta,\sin\theta)^{\mathsf
+T}\)</span>, and set <span class="math inline">\(e_\theta^\perp=(-\sin\theta,\cos\theta)^{\mathsf
+T}\)</span>. Express <span class="math inline">\(v_2=s e_\theta+h
+e_\theta^\perp\)</span>. Since <span class="math inline">\(1=\det(v_1\;v_2)=rh\)</span>, we have <span class="math inline">\(h=1/r\)</span>. Hence</p>
+<p><span class="math display">\[g=\begin{pmatrix}\cos\theta&amp;-\sin\theta\\\sin\theta&amp;\cos\theta\end{pmatrix}\begin{pmatrix}r&amp;s\\0&amp;r^{-1}\end{pmatrix}=\underbrace{\begin{pmatrix}\cos\theta&amp;-\sin\theta\\\sin\theta&amp;\cos\theta\end{pmatrix}}_{k}\underbrace{\begin{pmatrix}r&amp;0\\0&amp;r^{-1}\end{pmatrix}}_{a}\underbrace{\begin{pmatrix}1&amp;s/r\\0&amp;1\end{pmatrix}}_{n}.\]</span></p>
+<p>This is the Iwasawa decomposition <span class="math inline">\(g=kan\)</span>, obtained from elementary Euclidean
+geometry. Its parameters describe orientation, length and shear of a
+basis, not unique coordinates for the lattice itself. Later it will help
+us construct invariant measures and prove finite volume.</p>
+<figure><div class="fig-title">Orientation, length and shear</div><svg aria-label="Orientation, length and shear" id="kan" role="img" viewbox="0 0 600 340"></svg><div class="controls"><div class="control"><label for="kanin">Orientation (degrees)</label><output id="kanout">20</output><input id="kanin" max="360" min="0" step="1" type="range" value="20"/></div><div class="control"><label for="r">Length r</label><output id="rout">1.2</output><input id="r" max="2.5" min=".5" step=".01" type="range" value="1.2"/></div><div class="control"><label for="s">Shear s</label><output id="sout">0.5</output><input id="s" max="2" min="-2" step=".01" type="range" value=".5"/></div></div><figcaption>The three parameters describe a basis, not unique coordinates of a lattice.</figcaption></figure><h3 id="sec-1-3-10"><span class="num">1.3.10</span>Our first genuine dynamical
+system</h3>
+<p>Define <span class="math inline">\(\varphi:\mathbb R\times X_2\to
+X_2\)</span> by</p>
+<p><span class="math display">\[\varphi_t(g\Gamma)=a_tg\Gamma,\qquad
+a_t=\begin{pmatrix}e^t&amp;0\\0&amp;e^{-t}\end{pmatrix}.\]</span></p>
+<p>Since <span class="math inline">\(a_0=I\)</span> and <span class="math inline">\(a_sa_t=a_{s+t}\)</span>, we have <span class="math inline">\(\varphi_0=\operatorname{id}\)</span> and <span class="math inline">\(\varphi_s\circ\varphi_t=\varphi_{s+t}\)</span>.
+The map is continuous by <a href="#thm-1-16">Proposition 1.16</a> and continuity of <span class="math inline">\(t\mapsto a_t\)</span>. Hence it is a
+continuous-time topological dynamical system. For <span class="math inline">\(x_\alpha=u_\alpha\Gamma\)</span> its orbit is
+<span class="math inline">\(\varphi_t(x_\alpha)=a_tu_\alpha\Gamma\)</span>,
+precisely the lattice trajectory studied in <a href="homogeneous-dynamics-1-2.html#top">Section 1.2</a>.</p>
+<p>We began with rational approximation and now study a flow on a
+three-dimensional homogeneous space. This is the central philosophy of
+homogeneous dynamics: use the structure of the group action to
+understand trajectories and extract arithmetic consequences. We still
+need to understand the geometry of infinity and the invariant measures
+on this space.</p>
+<h3 id="exercises-1-3">Exercises</h3>
+<p id="ex-1-13"><strong>Exercise 1.13.</strong> Determine which matrices represent
+the same lattice:</p>
+<p><span class="math display">\[g_1=I,\quad
+g_2=\begin{pmatrix}1&amp;2\\0&amp;1\end{pmatrix},\quad
+g_3=\begin{pmatrix}2&amp;0\\0&amp;1/2\end{pmatrix},\quad
+g_4=\begin{pmatrix}2&amp;2\\0&amp;1/2\end{pmatrix}.\]</span></p><details class="solution"><summary>Solution 1.13</summary><p><span class="math inline">\(g_1^{-1}g_2=u_2\in\Gamma\)</span> and <span class="math inline">\(g_3^{-1}g_4=u_1\in\Gamma\)</span>. No matrix from the first pair gives the second lattice, since <span class="math inline">\(g_3\mathbb Z^2\)</span> contains <span class="math inline">\((0,1/2)\)</span>, unlike <span class="math inline">\(\mathbb Z^2\)</span>.</p>
+</details>
+<p id="ex-1-14"><strong>Exercise 1.14.</strong> Prove <span class="math inline">\(\operatorname{Stab}_G(g\mathbb Z^2)=g\Gamma
+g^{-1}\)</span>. Deduce that stabilisers of any two unimodular lattices
+are conjugate.</p><details class="solution"><summary>Solution 1.14</summary><p><span class="math inline">\(h g\mathbb Z^2=g\mathbb Z^2\)</span> iff <span class="math inline">\(g^{-1}hg\in\Gamma\)</span>, so the stabiliser is <span class="math inline">\(g\Gamma g^{-1}\)</span>. For lattices represented by <span class="math inline">\(g_1,g_2\)</span>, conjugate by <span class="math inline">\(g_2g_1^{-1}\)</span>.</p>
+</details>
+<p id="ex-1-15"><strong>Exercise 1.15.</strong> If <span class="math inline">\(H\)</span> is a closed subgroup of a topological
+group <span class="math inline">\(G\)</span>, prove that <span class="math inline">\(G/H\)</span> is Hausdorff. <em>Hint:</em> use
+continuity of <span class="math inline">\((x,y)\mapsto x^{-1}y\)</span>,
+closedness of <span class="math inline">\(H\)</span>, and openness of
+the quotient projection.</p><details class="solution"><summary>Solution 1.15</summary><p>For distinct cosets, <span class="math inline">\(g^{-1}h\notin H\)</span>. By continuity and closedness choose open neighbourhoods <span class="math inline">\(U,V\)</span> of <span class="math inline">\(g,h\)</span> with <span class="math inline">\(U^{-1}V\cap H=\varnothing\)</span>. Their quotient images are open by the saturation argument and disjoint by construction.</p>
+</details>
+<p id="ex-1-16"><strong>Exercise 1.16.</strong> Let <span class="math inline">\(g_n=u_{n+1/n}\)</span>. Show that <span class="math inline">\(g_n\)</span> does not converge in <span class="math inline">\(G\)</span>, whereas <span class="math inline">\(g_n\Gamma\to I\Gamma\)</span>. Find explicit <span class="math inline">\(\gamma_n\)</span> with <span class="math inline">\(g_n\gamma_n\to I\)</span>.</p><details class="solution"><summary>Solution 1.16</summary><p>Choose <span class="math inline">\(\gamma_n=u_{-n}\in\Gamma\)</span>. Then <span class="math inline">\(g_n\gamma_n=u_{1/n}\to I\)</span>. The original upper-right entries tend to infinity, while their cosets converge by <a href="#thm-1-14">Proposition 1.14</a>.</p>
+</details>
+<p id="ex-1-17"><strong>Exercise 1.17.</strong> Prove that <span class="math inline">\(\alpha+\mathbb Z\mapsto u_\alpha\Gamma\)</span> is
+a topological embedding of <span class="math inline">\(\mathbb R/\mathbb
+Z\)</span> into <span class="math inline">\(X_2\)</span> with compact
+image. <em>Hint:</em> use continuity, injectivity, compactness and
+Hausdorffness.</p><details class="solution"><summary>Solution 1.17</summary><p>The orbit map is continuous and factors through the circle by periodicity. Equality of two cosets implies <span class="math inline">\(u_{\beta-\alpha}\in\Gamma\)</span>, hence the parameters differ by an integer. A continuous injection from a compact space into a Hausdorff space is a homeomorphism onto its compact image.</p>
+</details>
+<p id="ex-1-18"><strong>Exercise 1.18.</strong> Prove uniqueness of the decomposition
+<span class="math inline">\(g=k\operatorname{diag}(r,r^{-1})u_x\)</span>, with
+<span class="math inline">\(k\in\mathrm{SO}(2)\)</span>, <span class="math inline">\(r&gt;0\)</span>, <span class="math inline">\(x\in\mathbb R\)</span>. Express <span class="math inline">\(r,x\)</span> in terms of the columns of <span class="math inline">\(g\)</span>.</p><details class="solution"><summary>Solution 1.18</summary><p>Set <span class="math inline">\(r=\|v_1\|_2\)</span>, choose the unique rotation <span class="math inline">\(k\)</span> sending <span class="math inline">\(e_1\)</span> to <span class="math inline">\(v_1/r\)</span>, and write <span class="math inline">\(k^{-1}v_2=(s,r^{-1})\)</span>. The last coordinate follows from determinant one. Then <span class="math inline">\(x=s/r=\langle v_1,v_2\rangle/r^2\)</span>. These formulas force uniqueness.</p>
+</details>
+<p id="ex-1-19"><strong>Exercise 1.19.</strong> Show that <span class="math inline">\(\operatorname{diag}(n,1/n)\Gamma\)</span> has no
+convergent subsequence. <em>Hint:</em> use <a href="#thm-1-14">Proposition 1.14</a> and the
+nonzero vectors <span class="math inline">\((0,1/n)^{\mathsf
+T}\)</span>.</p><details class="solution"><summary>Solution 1.19</summary><p>If a subsequence converged, <a href="#thm-1-14">Proposition 1.14</a> would provide basis matrices <span class="math inline">\(h_j\to h\in G\)</span>. Their inverses have uniformly bounded norms. But <span class="math inline">\(h_j^{-1}(0,1/n_j)\)</span> is a nonzero integer vector tending to zero, impossible.</p>
+</details>
+<p id="ex-1-20"><strong>Exercise 1.20.</strong> Generalise <a href="#thm-1-9">Theorem 1.9</a> to full-rank
+unimodular lattices in <span class="math inline">\(\mathbb R^n\)</span>,
+obtaining <span class="math inline">\(X_n\cong\mathrm{SL}_n(\mathbb
+R)/\mathrm{SL}_n(\mathbb Z)\)</span>. Show that the quotient has
+dimension <span class="math inline">\(n^2-1\)</span>.</p><details class="solution"><summary>Solution 1.20</summary><p>Choose a positive basis of each unimodular lattice. Equality of two lattices is equivalent to the change-of-basis matrix lying in <span class="math inline">\(\mathrm{SL}_n(\mathbb Z)\)</span>, by the same column argument. The subgroup is discrete and closed, so the quotient is locally modelled on <span class="math inline">\(\mathrm{SL}_n(\mathbb R)\)</span>. The determinant differential at an invertible matrix is nonzero (vary a single column by scaling); hence its dimension is <span class="math inline">\(n^2-1\)</span>.</p>
+</details>
+</section><footer class="footer"><span>© 2026 Aritra Dey. All rights reserved.</span><a href="#top">Back to top ↑</a></footer></article></main></div>
+<script>(()=>{const $=id=>document.getElementById(id);function setTheme(d){document.documentElement.dataset.theme=d?'dark':'light';$('theme').textContent=d?'Light mode':'Dark mode';try{localStorage.setItem('hd-theme',d?'dark':'light')}catch(e){}}
+let saved;try{saved=localStorage.getItem('hd-theme')}catch(e){}setTheme(saved==='dark'||(!saved&&window.matchMedia('(prefers-color-scheme: dark)').matches));$('theme').addEventListener('click',()=>setTheme(document.documentElement.dataset.theme!=='dark'));
+$('menu').addEventListener('click',()=>{const open=$('sidebar').classList.toggle('open');$('menu').setAttribute('aria-expanded',String(open))});document.querySelectorAll('.sidebar a').forEach(a=>a.addEventListener('click',()=>{$('sidebar').classList.remove('open');$('menu').setAttribute('aria-expanded','false')}));
+const links=[...document.querySelectorAll('.sidebar a[href^="#"]')];function scrollState(){const doc=document.documentElement,den=doc.scrollHeight-innerHeight;$('progress').style.width=`${den>0?Math.min(100,100*scrollY/den):0}%`;let current=links[0];for(const a of links){const el=document.querySelector(a.getAttribute('href'));if(el&&el.getBoundingClientRect().top<=140)current=a}links.forEach(a=>{a.classList.toggle('active',a===current);if(a===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}window.addEventListener('scroll',scrollState,{passive:true});window.addEventListener('resize',scrollState);scrollState();
+
+})();</script><script>(()=>{
+const $=id=>document.getElementById(id);const NS='http://www.w3.org/2000/svg';function el(s,n,a){const e=document.createElementNS(NS,n);for(const [k,v] of Object.entries(a))e.setAttribute(k,v);s.append(e);return e;}function draw(id){const svg=$(id),v=+$(id+'in').value;$(id+'out').textContent=v.toFixed(id==='pert'?2:0);svg.replaceChildren();let r=1,s=v,theta=0;if(id==='kan'){r=+$('r').value;s=+$('s').value;theta=v*Math.PI/180;$('rout').textContent=r.toFixed(2);$('sout').textContent=s.toFixed(2);}let a=[r*Math.cos(theta),r*Math.sin(theta)],b=[s*Math.cos(theta)-Math.sin(theta)/r,s*Math.sin(theta)+Math.cos(theta)/r];const X=x=>300+38*x,Y=y=>170-38*y;el(svg,'line',{x1:20,y1:170,x2:580,y2:170,class:'axis'});el(svg,'line',{x1:300,y1:10,x2:300,y2:330,class:'axis'});for(let m=-30;m<=30;m++)for(let n=-20;n<=20;n++){let x=m*a[0]+n*b[0],y=m*a[1]+n*b[1];if(Math.abs(x)<7.3&&Math.abs(y)<4.1)el(svg,'circle',{cx:X(x),cy:Y(y),r:2.6,class:'dot'});}let coords=[[0,0],a,[a[0]+b[0],a[1]+b[1]],b];el(svg,'polygon',{points:coords.map(([x,y])=>X(x)+','+Y(y)).join(' '),fill:'#168578', 'fill-opacity':'.17',stroke:'#168578','stroke-width':2});}for(const id of ['basis','pert','kan']){$(id+'in').addEventListener('input',()=>draw(id));draw(id);}for(const id of ['r','s'])$(id).addEventListener('input',()=>draw('kan'));
+})();</script></body></html>
